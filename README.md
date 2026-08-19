@@ -1,60 +1,49 @@
 # HCA Admin
 
-Staff administration system for a multi-location Hapkido studio.
+Staff administration system for **Hapkido College of Australia (KYK Martial Arts)** — Croydon (HQ), Ermington, and Belrose.
 
-The app is intended to manage students, families, attendance, curriculum, gradings, memberships, payments, onboarding, waivers, email, and printable letters.
+The first live version is a desktop staff app plus a reception tablet for check-in. It covers students, families, profile photos, printable curriculum, guest-aware attendance, monthly and private grading, and a manual payment ledger.
 
-**This repository currently contains the professional development plan, not the application source.** Implementation starts after the plan is confirmed.
+Parents do not get logins. Digital enrolment, trial waivers, bulk email, letters, and the kanban board come after the studio has run a real Saturday grading on the app.
+
+**This repository currently holds the development plan, not application source.**
 
 ## Documents
 
 | Document | What it is |
 | --- | --- |
-| [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) | Product principles, architecture, module specs, phased delivery, risks |
-| [docs/STAKEHOLDER_QUESTIONS.md](docs/STAKEHOLDER_QUESTIONS.md) | Kickoff questions that still need studio answers |
-| [docs/DATA_MODEL.md](docs/DATA_MODEL.md) | Draft Postgres schema for the modules above |
+| [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) | Confirmed product rules, architecture, screens, phases |
+| [docs/STAKEHOLDER_QUESTIONS.md](docs/STAKEHOLDER_QUESTIONS.md) | Kickoff questions and HCA answers |
+| [docs/DATA_MODEL.md](docs/DATA_MODEL.md) | Draft Postgres schema |
 
-## Intended stack
+## Stack
 
 - Next.js + TypeScript
-- Tailwind CSS + shadcn/ui
-- Supabase (Postgres, Auth, Storage)
+- Tailwind CSS + shadcn/ui (Korean flag colours: white, red, blue, black)
+- Supabase in `ap-southeast-2` (Postgres, Auth, Storage)
 - Vercel
-- Resend for email
-- React PDF (Puppeteer only if print fidelity requires it)
+- Resend later, from `train@hapkidocollege.com.au`
+- React PDF for curriculum sheets
 - React Hook Form + Zod
-- Manual payment ledger first; Stripe or direct debit later
-- PostHog / Sentry after the operational core is live
+- Manual payment ledger first; gateway later
 
-## Recommended first build
+## First live version
 
-Ship Phases 0–5 from the development plan before bulk email and letter templates:
+0. Foundation — auth, three dojangs, belt ladders and fees
+1. Students, families, photos
+2. Curriculum templates and printable sheets (photo required to issue)
+3. Timetable, tablet name-search check-in, guest training, 14-day inactivity
+4. Monthly Saturday grading + private grading at 2× fee
+5. Manual payments and dashboard alerts
 
-0. Foundation (auth, roles, locations)
-1. Students, families, membership status
-2. Curriculum templates and printable sheets
-3. Class timetable and tablet check-in
-4. Grading events and belt promotion
-5. Manual payments, dashboard tasks, inactivity/overdue alerts
+Timetable times still need to be entered in Settings before kiosk launch.
 
-Digital enrolment, waivers, email, and letters follow as Phases 6–7.
+## Locked rules worth not rediscovering
 
-## How to read this as a studio owner
-
-1. Read the purpose and principles in the development plan.
-2. Answer the stakeholder questions. “Not decided yet” is fine.
-3. Confirm whether the first live version is the short MVP (Phases 0–5) or the full communications suite.
-4. Supply belt lists, timetable, membership products, logo, and waiver wording.
-
-## How to read this as an engineer
-
-The important constraints are already decided in the brief:
-
-- Staff app, not a parent social product
-- Hybrid paper curriculum, digital administration
-- Families as the billing unit
-- Grading in two organisation-wide sessions
-- Kiosk check-in at reception
-- Payments are a ledger until a provider is chosen
-
-Do not start payment-gateway work, a mobile app, or live digital technique tick-off in v1.
+- One program per student. Guest train at another **dojang**, never another program.
+- Instructors all have full access to all locations.
+- Skip curriculum status “In progress”. After a fail, keep the same sheet.
+- After a pass, auto-issue and print the next sheet.
+- Dan promotions are annual and must not auto-enrol into monthly grading.
+- Photo/video consent is required to join.
+- No offline mode, no phone-specific staff UI, no payment gateway in v1.
